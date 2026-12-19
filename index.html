@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#1a1428" />
+  <title>for Mrs. Ayaz 🐧</title>
+  <style>
+    :root {
+      --night: #1a1428;
+      --deep: #241b36;
+      --lavender: #c9b8e0;
+      --soft-lavender: #e8dff5;
+      --baby-blue: #b8d4e8;
+      --cream: #f5f0e8;
+      --warm-cream: #efe8dc;
+      --blush: #f0c4c8;
+      --soft-blush: #f8e4e6;
+      --pink: #e8a0a8;
+      --gold: #d4b896;
+      --text: #f5f0e8;
+      --muted: #a89bb8;
+      --card: rgba(36, 27, 54, 0.85);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100%;
+      background: var(--night);
+      color: var(--text);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      touch-action: manipulation;
+    }
+
+    .stars, .snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--cream);
+      border-radius: 50%;
+      opacity: 0.35;
+      animation: twinkle 3.5s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.5); }
+    }
+    .flake {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(245, 240, 232, 0.55);
+      border-radius: 50%;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0); opacity: 0; }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.5; }
+      100% { transform: translateY(100vh) translateX(20px); opacity: 0; }
+    }
+
+    .app {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .screen {
+      display: none;
+      flex-direction: column;
+      height: 100%;
+      padding: env(safe-area-inset-top, 16px) 18px env(safe-area-inset-bottom, 16px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      animation: fadeIn 0.45s ease;
+    }
+    .screen.active {
+      display: flex;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 6px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: linear-gradient(to top, rgba(26, 20, 40, 0.97), rgba(26, 20, 40, 0.88));
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(201, 184, 224, 0.12);
+      z-index: 50;
+    }
+    .nav.hidden { display: none; }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.62rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 4px;
+      cursor: pointer;
+      transition: color 0.2s;
+      min-width: 44px;
+    }
+    .nav-btn.active { color: var(--lavender); }
+    .nav-btn span.icon { font-size: 1.2rem; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(201, 184, 224, 0.18);
+      border: 1px solid rgba(201, 184, 224, 0.35);
+      color: var(--cream);
+      font-size: 0.92rem;
+      padding: 13px 24px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      letter-spacing: 0.02em;
+      font-weight: 500;
+    }
+    .btn:active { transform: scale(0.96); background: rgba(201, 184, 224, 0.28); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(240, 196, 200, 0.35), rgba(201, 184, 224, 0.3));
+      border-color: rgba(240, 196, 200, 0.45);
+    }
+    .btn.ghost {
+      background: transparent;
+      border-color: rgba(201, 184, 224, 0.25);
+      font-size: 0.82rem;
+      padding: 10px 18px;
+    }
+
+    h1, h2 { font-weight: 560; letter-spacing: 0.01em; }
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    /* WELCOME */
+    #welcome {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+      padding-bottom: 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    #welcome::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("bg-couple.jpg") center 30% / cover no-repeat;
+      opacity: 0.28;
+      filter: blur(1.5px) saturate(0.85);
+      z-index: 0;
+    }
+    #welcome::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(26, 20, 40, 0.55) 0%,
+        rgba(26, 20, 40, 0.72) 45%,
+        rgba(26, 20, 40, 0.9) 100%
+      );
+      z-index: 0;
+    }
+    #welcome > * {
+      position: relative;
+      z-index: 1;
+    }
+    .welcome-penguin {
+      font-size: 5.2rem;
+      animation: bob 2.4s ease-in-out infinite;
+      filter: drop-shadow(0 8px 20px rgba(201, 184, 224, 0.25));
+    }
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+    .welcome-title {
+      font-size: 1.35rem;
+      line-height: 1.4;
+      max-width: 280px;
+      color: var(--cream);
+    }
+    .welcome-sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+    .heart-float {
+      position: absolute;
+      font-size: 1.1rem;
+      opacity: 0;
+      pointer-events: none;
+      animation: floatHeart 3s ease-in-out infinite;
+    }
+    @keyframes floatHeart {
+      0% { opacity: 0; transform: translateY(0) scale(0.6); }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { opacity: 0; transform: translateY(-80px) scale(1); }
+    }
+
+    /* STORY */
+    #story { padding-bottom: 90px; }
+    .section-head {
+      text-align: center;
+      margin: 12px 0 22px;
+    }
+    .section-head h2 { font-size: 1.25rem; margin-bottom: 4px; }
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .tl-card {
+      background: var(--card);
+      border: 1px solid rgba(201, 184, 224, 0.14);
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      position: relative;
+      overflow: hidden;
+    }
+    .tl-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--lavender), var(--blush));
+      border-radius: 3px 0 0 3px;
+    }
+    .tl-date {
+      font-size: 0.72rem;
+      color: var(--lavender);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .tl-title {
+      font-size: 0.98rem;
+      font-weight: 560;
+      margin-bottom: 6px;
+      color: var(--cream);
+    }
+    .tl-body {
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    /* DISTANCE */
+    #distance {
+      padding-bottom: 90px;
+      justify-content: flex-start;
+    }
+    .distance-map {
+      position: relative;
+      height: 220px;
+      margin: 10px 0 20px;
+      background: linear-gradient(180deg, rgba(36, 27, 54, 0.6), rgba(26, 20, 40, 0.4));
+      border-radius: 20px;
+      border: 1px solid rgba(201, 184, 224, 0.12);
+      overflow: hidden;
+    }
+    .map-label {
+      position: absolute;
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+    .map-label.left { top: 14px; left: 14px; }
+    .map-label.right { top: 14px; right: 14px; text-align: right; }
+    .penguin-pair {
+      position: absolute;
+      bottom: 28px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 22px;
+      align-items: flex-end;
+    }
+    .p-side {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+    .p-emoji { font-size: 2.6rem; transition: transform 0.3s; }
+    .p-name { font-size: 0.72rem; color: var(--lavender); }
+    .heart-line {
+      position: absolute;
+      bottom: 70px;
+      left: 70px;
+      right: 70px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(240, 196, 200, 0.4), transparent);
+    }
+    .flying-heart {
+      position: absolute;
+      bottom: 62px;
+      font-size: 1rem;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .dist-stat {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .dist-stat .num {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--blush);
+      letter-spacing: 0.02em;
+    }
+    .dist-stat .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .send-row {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .send-btn {
+      background: rgba(201, 184, 224, 0.12);
+      border: 1px solid rgba(201, 184, 224, 0.22);
+      color: var(--cream);
+      font-size: 0.8rem;
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .send-btn:active { transform: scale(0.95); background: rgba(201, 184, 224, 0.22); }
+
+    /* MESSENGER */
+    #messenger {
+      padding-bottom: 90px;
+      align-items: center;
+    }
+    .msg-penguin {
+      font-size: 4.5rem;
+      margin: 12px 0 8px;
+      cursor: pointer;
+      transition: transform 0.25s;
+      user-select: none;
+    }
+    .msg-penguin:active { transform: scale(0.92) rotate(-6deg); }
+    .msg-card {
+      background: var(--card);
+      border: 1px solid rgba(201, 184, 224, 0.16);
+      border-radius: 20px;
+      padding: 22px 20px;
+      min-height: 120px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin: 12px 0 18px;
+    }
+    .msg-text {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      color: var(--cream);
+      max-width: 280px;
+      transition: opacity 0.18s;
+    }
+    .msg-hint {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    /* LETTERS */
+    #letters { padding-bottom: 90px; }
+    .envelopes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .envelope {
+      background: var(--card);
+      border: 1px solid rgba(201, 184, 224, 0.16);
+      border-radius: 16px;
+      padding: 18px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 110px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .envelope:active { transform: scale(0.97); background: rgba(45, 34, 68, 0.9); }
+    .envelope .e-icon { font-size: 1.7rem; }
+    .envelope .e-label {
+      font-size: 0.78rem;
+      line-height: 1.3;
+      color: var(--lavender);
+    }
+    .letter-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 24, 0.88);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      backdrop-filter: blur(8px);
+    }
+    .letter-modal.open { display: flex; }
+    .letter-paper {
+      background: linear-gradient(160deg, #2a213c, #221a32);
+      border: 1px solid rgba(201, 184, 224, 0.22);
+      border-radius: 20px;
+      padding: 28px 22px 22px;
+      max-width: 340px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      animation: paperIn 0.35s ease;
+    }
+    @keyframes paperIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .letter-paper h3 {
+      font-size: 1rem;
+      color: var(--lavender);
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .letter-paper p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .letter-paper .close-letter {
+      display: block;
+      margin: 16px auto 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+
+    /* HUG */
+    #hug {
+      padding-bottom: 90px;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hug-stage {
+      position: relative;
+      width: 100%;
+      height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 16px 0;
+    }
+    .hug-p {
+      font-size: 3.8rem;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      z-index: 2;
+    }
+    .hug-p.left { transform: translateX(-40px); }
+    .hug-p.right { transform: translateX(40px); }
+    .hug-stage.hugging .hug-p.left { transform: translateX(-8px); }
+    .hug-stage.hugging .hug-p.right { transform: translateX(8px); }
+    .hug-hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hug-msg {
+      min-height: 48px;
+      font-size: 0.95rem;
+      color: var(--blush);
+      margin: 8px 0 18px;
+      line-height: 1.45;
+      max-width: 280px;
+    }
+
+    /* MEMORIES */
+    #memories { padding-bottom: 90px; }
+    .gallery {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .photo-slot {
+      aspect-ratio: 1;
+      background: var(--card);
+      border: 1px solid rgba(201, 184, 224, 0.18);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 0.75rem;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .photo-slot.full {
+      grid-column: 1 / -1;
+      aspect-ratio: 4 / 3;
+    }
+    .photo-slot img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px;
+    }
+    .photo-slot .cap {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 28px 10px 10px;
+      background: linear-gradient(to top, rgba(15, 10, 24, 0.85), transparent);
+      font-size: 0.72rem;
+      color: var(--cream);
+      text-align: center;
+      letter-spacing: 0.02em;
+      z-index: 2;
+    }
+    .photo-slot .ph-icon { font-size: 1.6rem; opacity: 0.7; }
+    .photo-caption {
+      grid-column: 1 / -1;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.4;
+    }
+
+    /* GOODNIGHT */
+    #goodnight {
+      padding-bottom: 90px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .night-scene {
+      position: relative;
+      width: 100%;
+      height: 180px;
+      margin: 10px 0 20px;
+    }
+    .moon-big {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f5f0e8, #d4cbb8 55%, #a89f8a);
+      box-shadow: 0 0 36px 10px rgba(231, 226, 214, 0.22);
+    }
+    .night-penguins {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 30px;
+    }
+    .night-penguins span { font-size: 2.4rem; }
+    .gn-message {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      max-width: 300px;
+      color: var(--cream);
+      margin-bottom: 12px;
+    }
+    .gn-from {
+      font-size: 0.85rem;
+      color: var(--lavender);
+      margin-top: 8px;
+    }
+
+    /* SECRET */
+    .secret-trigger {
+      position: fixed;
+      top: env(safe-area-inset-top, 12px);
+      right: 14px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: transparent;
+      border: none;
+      z-index: 60;
+      cursor: pointer;
+      opacity: 0.25;
+    }
+    .secret-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 20, 0.94);
+      z-index: 110;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+    }
+    .secret-modal.open { display: flex; flex-direction: column; }
+    .secret-modal .s-emoji { font-size: 3rem; margin-bottom: 16px; }
+    .secret-modal p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      max-width: 300px;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .secret-modal .s-close {
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      cursor: pointer;
+      padding: 10px;
+    }
+
+    .final-note {
+      background: linear-gradient(160deg, rgba(45, 34, 68, 0.9), rgba(36, 27, 54, 0.95));
+      border: 1px solid rgba(201, 184, 224, 0.2);
+      border-radius: 20px;
+      padding: 22px 18px;
+      margin-top: 16px;
+      text-align: center;
+    }
+    .final-note p {
+      font-size: 0.92rem;
+      line-height: 1.55;
+      color: var(--cream);
+      margin-bottom: 10px;
+    }
+    .final-note .sign {
+      color: var(--lavender);
+      font-size: 0.85rem;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+  <div class="snow" id="snow"></div>
+  <button class="secret-trigger" id="secretBtn" aria-label="secret"></button>
+
+  <div class="app">
+    <!-- WELCOME -->
+    <section class="screen active" id="welcome">
+      <div class="welcome-penguin" id="welcomeP">🐧</div>
+      <h1 class="welcome-title">Someone has a very important message for Mrs. Ayaz</h1>
+      <p class="welcome-sub">A tiny world built just for you, Meri Jaan.<br>Tap below when you’re ready.</p>
+      <button class="btn primary" id="startBtn" style="margin-top:12px">Begin the adventure →</button>
+    </section>
+
+    <!-- STORY -->
+    <section class="screen" id="story">
+      <div class="section-head">
+        <h2>Our Little Love Story</h2>
+        <p class="muted">from different countries to the same sky</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-card">
+          <div class="tl-date">The Beginning</div>
+          <div class="tl-title">Two countries, one conversation</div>
+          <div class="tl-body">We found each other while living in different countries. WhatsApp first, then Facebook Messenger. Words travelled further than we could.</div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-date">November 2026</div>
+          <div class="tl-title">The day we finally met</div>
+          <div class="tl-body">Because of culture and family, our first meeting was on our wedding day. Nikah and Rukhsati, both families, one beautiful occasion. We became husband and wife before we even shared a casual hello in the same room.</div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-date">Nov 12 – 28, 2026</div>
+          <div class="tl-title">Sixteen days that felt like a lifetime</div>
+          <div class="tl-body">Three nights at the hotel. Time at home. Travelling to Islamabad and Rawalpindi. Visiting Karachi. Every ordinary moment suddenly extraordinary because it was ours.</div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-date">The Airport</div>
+          <div class="tl-title">The hardest goodbye</div>
+          <div class="tl-body">You stayed. I returned to Canada. The same people who had just become one had to learn how to love across thousands of kilometres.</div>
+        </div>
+        <div class="tl-card">
+          <div class="tl-date">Now</div>
+          <div class="tl-title">Married life, two time zones</div>
+          <div class="tl-body">We are still writing this chapter — affection, humour, intimacy, and a stubborn kind of hope, held carefully across the distance.</div>
+        </div>
+      </div>
+      <div class="final-note" style="margin-top:20px">
+        <p>We finally found each other. We got married. We had our first days. Now we wait for the next chapter — and these two penguins will keep finding their way to each other until then.</p>
+      </div>
+    </section>
+
+    <!-- DISTANCE -->
+    <section class="screen" id="distance">
+      <div class="section-head">
+        <h2>The Distance Machine</h2>
+        <p class="muted">Canada ↔ Pakistan · still somehow close</p>
+      </div>
+      <div class="distance-map">
+        <div class="map-label left">🇨🇦 Canada<br><span style="font-size:0.65rem;opacity:0.7">you’re in my mornings</span></div>
+        <div class="map-label right">🇵🇰 Pakistan<br><span style="font-size:0.65rem;opacity:0.7">you’re in my nights</span></div>
+        <div class="heart-line"></div>
+        <div class="penguin-pair">
+          <div class="p-side">
+            <div class="p-emoji" id="pLeft">🐧</div>
+            <div class="p-name">Husband</div>
+          </div>
+          <div class="p-side">
+            <div class="p-emoji" id="pRight">🐧</div>
+            <div class="p-name">Amreen</div>
+          </div>
+        </div>
+      </div>
+      <div class="dist-stat">
+        <div class="num">~11,000 km</div>
+        <div class="label">ridiculous distance · unlimited love</div>
+      </div>
+      <p class="muted" style="text-align:center;margin-bottom:14px;font-size:0.84rem">Send something across the ocean</p>
+      <div class="send-row">
+        <button class="send-btn" data-send="heart">♡ Heart</button>
+        <button class="send-btn" data-send="hug">🤗 Hug</button>
+        <button class="send-btn" data-send="letter">✉ Letter</button>
+        <button class="send-btn" data-send="miss">💭 Miss you</button>
+      </div>
+    </section>
+
+    <!-- MESSENGER -->
+    <section class="screen" id="messenger">
+      <div class="section-head">
+        <h2>Penguin Messenger</h2>
+        <p class="muted">tap the penguin for a delivery</p>
+      </div>
+      <div class="msg-penguin" id="msgPenguin">🐧</div>
+      <p class="msg-hint">Official penguin courier service · free shipping</p>
+      <div class="msg-card">
+        <p class="msg-text" id="msgText">Tap me, Mrs. Ayaz. I have things to say.</p>
+      </div>
+      <button class="btn ghost" id="msgAgain">Another one, please</button>
+    </section>
+
+    <!-- LETTERS -->
+    <section class="screen" id="letters">
+      <div class="section-head">
+        <h2>Open When…</h2>
+        <p class="muted">letters waiting for the right moment</p>
+      </div>
+      <div class="envelopes">
+        <div class="envelope" data-letter="miss">
+          <div class="e-icon">💌</div>
+          <div class="e-label">Open when<br>you miss me</div>
+        </div>
+        <div class="envelope" data-letter="lonely">
+          <div class="e-icon">🌙</div>
+          <div class="e-label">Open when<br>you’re lonely</div>
+        </div>
+        <div class="envelope" data-letter="sleep">
+          <div class="e-icon">😴</div>
+          <div class="e-label">Open when<br>you can’t sleep</div>
+        </div>
+        <div class="envelope" data-letter="smile">
+          <div class="e-icon">😊</div>
+          <div class="e-label">Open when<br>you need a smile</div>
+        </div>
+        <div class="envelope" data-letter="hug">
+          <div class="e-icon">🤗</div>
+          <div class="e-label">Open when<br>you need a hug</div>
+        </div>
+        <div class="envelope" data-letter="wedding">
+          <div class="e-icon">💍</div>
+          <div class="e-label">Open when<br>you remember our wedding</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HUG -->
+    <section class="screen" id="hug">
+      <div class="section-head">
+        <h2>Virtual Hug</h2>
+        <p class="muted">tap the button · they miss each other</p>
+      </div>
+      <div class="hug-stage" id="hugStage">
+        <div class="hug-hearts" id="hugHearts"></div>
+        <span class="hug-p left" id="hugL">🐧</span>
+        <span class="hug-p right" id="hugR">🐧</span>
+      </div>
+      <p class="hug-msg" id="hugMsg">They’re waiting for you.</p>
+      <button class="btn primary" id="hugBtn">Send a hug across the ocean</button>
+    </section>
+
+    <!-- MEMORIES -->
+    <section class="screen" id="memories">
+      <div class="section-head">
+        <h2>Our Memories</h2>
+        <p class="muted">the real ones · Nov 2026</p>
+      </div>
+      <div class="gallery">
+        <div class="photo-slot full">
+          <img src="wedding.jpg" alt="Amreen on our wedding day" />
+          <div class="cap">Mrs. Ayaz · Nikah day</div>
+        </div>
+        <div class="photo-slot">
+          <img src="hotel.jpg" alt="Together in the hotel" />
+          <div class="cap">Hotel nights</div>
+        </div>
+        <div class="photo-slot">
+          <img src="islamabad.jpg" alt="Best Bakery in Islamabad" />
+          <div class="cap">Islamabad · Best Bakery</div>
+        </div>
+      </div>
+      <p class="photo-caption">Sixteen days. A wedding. A bakery in Islamabad. Quiet hotel rooms. These are the ones that still make the distance feel smaller.</p>
+    </section>
+
+    <!-- GOODNIGHT -->
+    <section class="screen" id="goodnight">
+      <div class="section-head">
+        <h2>Goodnight Mode</h2>
+        <p class="muted">same moon · different skies</p>
+      </div>
+      <div class="night-scene">
+        <div class="moon-big"></div>
+        <div class="night-penguins">
+          <span>🐧</span>
+          <span>🐧</span>
+        </div>
+      </div>
+      <p class="gn-message">
+        Wherever you are tonight, Meri Jaan, I’m under the same moon. Sleep gently. I’m still here on the other side of it.
+      </p>
+      <p class="gn-from">— your husband, missing you in the quiet hours</p>
+      <div class="final-note" style="margin-top:28px;text-align:left">
+        <p style="text-align:center;margin-bottom:14px"><strong>A note from me to you</strong></p>
+        <p>Amreen,</p>
+        <p>We waited a long time to meet. Then we had sixteen days that somehow held a whole beginning. Now the map is wide again, but you are still the softest part of my days.</p>
+        <p>This little world is just a way of saying: I’m thinking of you. I’m proud of us. And I’m already looking forward to the next time we don’t have to say goodbye at an airport.</p>
+        <p>Until then — these two penguins will keep finding their way to each other.</p>
+        <p class="sign">Yours,<br>across every kilometre</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- Letter modal -->
+  <div class="letter-modal" id="letterModal">
+    <div class="letter-paper">
+      <h3 id="letterTitle"></h3>
+      <div id="letterBody"></div>
+      <div class="close-letter" id="closeLetter">close the letter</div>
+    </div>
+  </div>
+
+  <!-- Secret modal -->
+  <div class="secret-modal" id="secretModal">
+    <div class="s-emoji">🐧❤️</div>
+    <p>You found the secret, Mrs. Ayaz.</p>
+    <p>I built this because the ordinary ways of saying “I miss you” weren’t enough. Every tap, every letter, every silly penguin is me trying to reach you a little faster than the internet usually allows.</p>
+    <p>14 days together wasn’t enough. I still want 14,000 more.</p>
+    <p style="color:var(--lavender);margin-top:16px">I love you. Properly. Across the ocean and everything.</p>
+    <div class="s-close" id="closeSecret">okay, softie · close</div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="nav hidden" id="nav">
+    <button class="nav-btn" data-screen="story"><span class="icon">📖</span>Story</button>
+    <button class="nav-btn" data-screen="distance"><span class="icon">🌍</span>Distance</button>
+    <button class="nav-btn" data-screen="messenger"><span class="icon">🐧</span>Msgs</button>
+    <button class="nav-btn" data-screen="letters"><span class="icon">💌</span>Letters</button>
+    <button class="nav-btn" data-screen="hug"><span class="icon">🤗</span>Hug</button>
+    <button class="nav-btn" data-screen="memories"><span class="icon">📷</span>Photos</button>
+    <button class="nav-btn" data-screen="goodnight"><span class="icon">🌙</span>Night</button>
+  </nav>
+
+  <script>
+    // décor
+    const starsEl = document.getElementById('stars');
+    const snowEl = document.getElementById('snow');
+    for (let i = 0; i < 42; i++) {
+      const s = document.createElement('div');
+      s.className = 'star';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.animationDelay = (Math.random() * 4) + 's';
+      s.style.width = s.style.height = (1 + Math.random() * 2) + 'px';
+      starsEl.appendChild(s);
+    }
+    for (let i = 0; i < 18; i++) {
+      const f = document.createElement('div');
+      f.className = 'flake';
+      f.style.left = Math.random() * 100 + '%';
+      f.style.animationDuration = (7 + Math.random() * 10) + 's';
+      f.style.animationDelay = (Math.random() * 8) + 's';
+      f.style.opacity = 0.3 + Math.random() * 0.4;
+      snowEl.appendChild(f);
+    }
+
+    // navigation
+    const screens = document.querySelectorAll('.screen');
+    const nav = document.getElementById('nav');
+    const navBtns = document.querySelectorAll('.nav-btn');
+
+    function showScreen(id) {
+      screens.forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(id);
+      if (target) {
+        target.classList.add('active');
+        target.scrollTop = 0;
+      }
+      navBtns.forEach(b => {
+        b.classList.toggle('active', b.dataset.screen === id);
+      });
+      if (id === 'welcome') nav.classList.add('hidden');
+      else nav.classList.remove('hidden');
+    }
+
+    document.getElementById('startBtn').addEventListener('click', () => {
+      showScreen('story');
+    });
+
+    navBtns.forEach(btn => {
+      btn.addEventListener('click', () => showScreen(btn.dataset.screen));
+    });
+
+    // welcome float hearts
+    setInterval(() => {
+      if (!document.getElementById('welcome').classList.contains('active')) return;
+      const h = document.createElement('div');
+      h.className = 'heart-float';
+      h.textContent = Math.random() > 0.5 ? '♡' : '💗';
+      h.style.left = (30 + Math.random() * 40) + '%';
+      h.style.bottom = '35%';
+      h.style.animationDuration = (2.5 + Math.random()) + 's';
+      document.getElementById('welcome').appendChild(h);
+      setTimeout(() => h.remove(), 3000);
+    }, 1800);
+
+    // distance machine
+    const map = document.querySelector('.distance-map');
+    document.querySelectorAll('.send-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const type = btn.dataset.send;
+        const emoji = { heart: '♡', hug: '🤗', letter: '✉', miss: '💭' }[type];
+        const fly = document.createElement('div');
+        fly.className = 'flying-heart';
+        fly.textContent = emoji;
+        fly.style.left = '22%';
+        map.appendChild(fly);
+        fly.animate([
+          { left: '22%', opacity: 0, transform: 'scale(0.6)' },
+          { left: '40%', opacity: 1, transform: 'scale(1.1)' },
+          { left: '72%', opacity: 1, transform: 'scale(1)' },
+          { left: '78%', opacity: 0, transform: 'scale(0.7)' }
+        ], { duration: 1400, easing: 'ease-in-out' }).onfinish = () => fly.remove();
+        const pr = document.getElementById('pRight');
+        pr.style.transform = 'scale(1.15)';
+        setTimeout(() => pr.style.transform = '', 300);
+      });
+    });
+
+    // penguin messenger
+    const messages = [
+      "14 days together wasn’t enough. I demand 14,000 more.",
+      "Canada is a little too far from my favourite human.",
+      "Aap are officially under penguin protection.",
+      "Distance: ridiculous. Love: unlimited.",
+      "Your husband misses you. This is an official penguin announcement.",
+      "Meri Jaan, the same moon is watching both of us right now.",
+      "I still replay the hotel nights in my head like a favourite song.",
+      "Islamabad, Rawalpindi, Karachi… and then the quiet of missing you.",
+      "Mrs. Ayaz, you made a very ordinary man feel extraordinary.",
+      "If penguins can survive Antarctica, we can survive this distance.",
+      "I didn’t know my heart could live in two countries at once.",
+      "Come closer through the screen for a second. There. Better.",
+      "The airport goodbye still stings. The next hello will be louder.",
+      "You are the best decision I ever made across any border.",
+      "Aap ki yaad aati hai… and then I smile anyway.",
+      "This penguin is on permanent assignment: remind Amreen she is loved."
+    ];
+    let lastMsg = -1;
+    function nextMessage() {
+      let i;
+      do { i = Math.floor(Math.random() * messages.length); } while (i === lastMsg && messages.length > 1);
+      lastMsg = i;
+      const el = document.getElementById('msgText');
+      el.style.opacity = 0;
+      setTimeout(() => {
+        el.textContent = messages[i];
+        el.style.opacity = 1;
+      }, 180);
+      const p = document.getElementById('msgPenguin');
+      p.style.transform = 'scale(1.12) rotate(-8deg)';
+      setTimeout(() => p.style.transform = '', 280);
+    }
+    document.getElementById('msgPenguin').addEventListener('click', nextMessage);
+    document.getElementById('msgAgain').addEventListener('click', nextMessage);
+
+    // open when letters
+    const letters = {
+      miss: {
+        title: "Open when you miss me",
+        body: `<p>I miss you too. Properly. The kind of missing that sits in the quiet moments and also in the loud ones.</p>
+               <p>Whenever this feeling shows up, know that somewhere in Canada a husband is thinking of the same sixteen days, the same faces, the same soft ordinary things we did together.</p>
+               <p>You’re not missing me alone, Meri Jaan. I’m right there with you in the missing.</p>`
+      },
+      lonely: {
+        title: "Open when you’re lonely",
+        body: `<p>Loneliness is a liar. It tries to convince you that the distance is permanent and the quiet is forever.</p>
+               <p>It isn’t. We already proved that two people on opposite sides of the world can still choose each other every day.</p>
+               <p>I’m here. Even when the time zones make conversation awkward. Even when the screen is a poor substitute. Aap akeli nahi ho.</p>`
+      },
+      sleep: {
+        title: "Open when you can’t sleep",
+        body: `<p>If your mind is racing, let it rest on this: we found each other across countries. We got married. We held real days in our hands.</p>
+               <p>The rest is logistics and patience. Both of which we already have practice in.</p>
+               <p>Close your eyes. Picture the hotel room, or the streets we walked, or just the fact that someone on the other side of the planet is wishing you sleep. I’m that someone.</p>`
+      },
+      smile: {
+        title: "Open when you need a smile",
+        body: `<p>Remember how ridiculous it was that we met for the first time on our wedding day? Cultural plot twist of the year.</p>
+               <p>Or how we somehow fit Islamabad, Rawalpindi, Karachi, hotel nights and family into such a short window and still wanted more.</p>
+               <p>Also: somewhere a penguin is currently delivering this message to Mrs. Ayaz because her husband is a little dramatic and a lot in love. Smile for that.</p>`
+      },
+      hug: {
+        title: "Open when you need a hug",
+        body: `<p>Imagine this: I walk over, no time zones, no airport, no countdown. Just arms.</p>
+               <p>Until that is possible again, take this as the next best thing — a deliberate, stubborn, across-the-ocean virtual hug from the person who is most looking forward to the real one.</p>
+               <p>Hold onto it for as long as you need. I’m not going anywhere.</p>`
+      },
+      wedding: {
+        title: "Open when you remember our wedding",
+        body: `<p>November 2026. Nikah and Rukhsati on the same day. Both families. The moment we stopped being two people on different apps and became husband and wife in the same room.</p>
+               <p>I still can’t quite believe the first time I saw you in person was the day we married. It makes the story ours in a way no one else gets to claim.</p>
+               <p>Thank you for that day. Thank you for the sixteen that followed. Thank you for still choosing this, even when the map is wide.</p>`
+      }
+    };
+
+    const letterModal = document.getElementById('letterModal');
+    document.querySelectorAll('.envelope').forEach(env => {
+      env.addEventListener('click', () => {
+        const key = env.dataset.letter;
+        const data = letters[key];
+        document.getElementById('letterTitle').textContent = data.title;
+        document.getElementById('letterBody').innerHTML = data.body;
+        letterModal.classList.add('open');
+      });
+    });
+    document.getElementById('closeLetter').addEventListener('click', () => {
+      letterModal.classList.remove('open');
+    });
+    letterModal.addEventListener('click', (e) => {
+      if (e.target === letterModal) letterModal.classList.remove('open');
+    });
+
+    // virtual hug
+    const hugStage = document.getElementById('hugStage');
+    const hugMsg = document.getElementById('hugMsg');
+    const hugLines = [
+      "There. A little closer.",
+      "Hugging you from 11,000 km away. Still counts.",
+      "Meri Jaan, this one is extra tight.",
+      "Two penguins, one long-distance squeeze.",
+      "I felt that. Did you?"
+    ];
+    document.getElementById('hugBtn').addEventListener('click', () => {
+      hugStage.classList.add('hugging');
+      hugMsg.textContent = hugLines[Math.floor(Math.random() * hugLines.length)];
+      const hearts = document.getElementById('hugHearts');
+      for (let i = 0; i < 10; i++) {
+        const h = document.createElement('div');
+        h.textContent = Math.random() > 0.4 ? '♡' : '💗';
+        h.style.cssText = `position:absolute;left:${20 + Math.random()*60}%;bottom:20%;font-size:${0.9 + Math.random()}rem;opacity:0;pointer-events:none;`;
+        hearts.appendChild(h);
+        h.animate([
+          { opacity: 0, transform: 'translateY(0) scale(0.5)' },
+          { opacity: 0.9, transform: 'translateY(-40px) scale(1.1)' },
+          { opacity: 0, transform: 'translateY(-100px) scale(0.7)' }
+        ], { duration: 1200 + Math.random()*600, delay: Math.random()*300, easing: 'ease-out' })
+          .onfinish = () => h.remove();
+      }
+      setTimeout(() => hugStage.classList.remove('hugging'), 900);
+    });
+
+    // secret (tap top-right corner 3 times)
+    let secretTaps = 0;
+    document.getElementById('secretBtn').addEventListener('click', () => {
+      secretTaps++;
+      if (secretTaps >= 3) {
+        document.getElementById('secretModal').classList.add('open');
+        secretTaps = 0;
+      }
+    });
+    document.getElementById('closeSecret').addEventListener('click', () => {
+      document.getElementById('secretModal').classList.remove('open');
+    });
+  </script>
+</body>
+</html>
